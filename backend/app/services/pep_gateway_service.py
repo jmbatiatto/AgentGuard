@@ -287,6 +287,29 @@ class PEPGatewayService:
                     real_execution_id = execution.id
                 elif execution.id is None:
                     execution.id = execution_id
+
+                # Emitir traza forense de denegación por AgentTool vía WebSocket
+                await ws_manager.broadcast(
+                    event_type="NEW_EXECUTION",
+                    data={
+                        "id": str(real_execution_id),
+                        "organization_id": str(request.organization_id),
+                        "agent_id": str(request.agent_id),
+                        "agent_name": agent.name,
+                        "tool_id": str(request.tool_id),
+                        "tool_name": tool.name,
+                        "tool_action_id": str(tool_action.id),
+                        "action_name": request.action_name,
+                        "resource": request.resource or "global",
+                        "request_context": sanitized_params,
+                        "decision": PolicyDecision.DENY.value,
+                        "status": ExecutionStatus.REJECTED.value,
+                        "evaluated_policy_rule_id": None,
+                        "timestamp": now.isoformat(),
+                        "latency_ms": latency_ms,
+                    },
+                    organization_id=request.organization_id,
+                )
             return GatewayExecuteResponse(
                 execution_id=real_execution_id,
                 organization_id=request.organization_id,

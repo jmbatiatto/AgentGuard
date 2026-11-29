@@ -344,9 +344,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigate, pendingA
     loadOverviewData();
   }, []);
 
-  // Suscripción WebSocket para alertas y ejecuciones en vivo
+  // Suscripción WebSocket para alertas, ejecuciones y tickets HITL en vivo
   useAgentGuardWebSocket({
     orgId: currentOrganizationId,
+    onNewApproval: () => {
+      loadOverviewData();
+    },
+    onResolvedApproval: () => {
+      loadOverviewData();
+    },
     onNewAlert: (alertData) => {
       const newAlert: SecurityAlert = {
         id: alertData.alert_id || `alert_${Date.now()}`,

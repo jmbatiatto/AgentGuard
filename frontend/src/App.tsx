@@ -35,7 +35,7 @@ const getInitialView = (): NavView => {
 };
 
 const AppContent: React.FC = () => {
-  const { isAuthenticated, isLoading, logout, currentUser, completePasswordChange } = useAuth();
+  const { isAuthenticated, isLoading, logout, currentUser, completePasswordChange, currentOrganizationId } = useAuth();
   const { toast } = useToast();
   const [currentView, setCurrentView] = useState<NavView>(getInitialView);
   const [pendingApprovalsCount, setPendingApprovalsCount] = useState<number>(0);
@@ -163,6 +163,8 @@ const AppContent: React.FC = () => {
 
   // Suscripción WebSocket global para mantener sincronizado el badge de la Sidebar y Alertas SIEM
   useAgentGuardWebSocket({
+    orgId: currentOrganizationId,
+    enabled: isAuthenticated && Boolean(currentOrganizationId),
     onNewApproval: () => {
       setPendingApprovalsCount((prev) => prev + 1);
     },
