@@ -1,5 +1,14 @@
 """Entorno de ejecución de migraciones de Alembic con soporte asíncrono."""
 
+import sys
+from pathlib import Path
+
+# Garantizar que el directorio backend/ esté en sys.path para que el paquete
+# 'app' sea importable independientemente del CWD o forma de invocación.
+_backend_dir = str(Path(__file__).resolve().parent.parent)
+if _backend_dir not in sys.path:
+    sys.path.insert(0, _backend_dir)
+
 import asyncio
 from logging.config import fileConfig
 from sqlalchemy import pool

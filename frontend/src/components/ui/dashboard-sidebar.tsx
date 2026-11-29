@@ -8,13 +8,11 @@ import {
   Activity, 
   PlayCircle, 
   Settings, 
-  LogOut,
   ChevronRight,
   Lock,
   Terminal,
 } from 'lucide-react';
 import type { NavView } from '../../types/domain';
-import { ROLE_LABELS } from '../../constants/labels';
 import { useAuth, type AuthUser } from '../../context/AuthContext';
 
 export type NavItemData = {
@@ -236,7 +234,6 @@ export function SidebarNav({
 
   const bottomItems: NavItemData[] = [
     { id: 'settings', viewId: 'settings', title: 'Configuración general', icon: Settings, shortcut: '⌘,' },
-    { id: 'logout', title: 'Cerrar sesión', icon: LogOut },
   ];
 
   const handleItemSelect = (id: string, viewId?: NavView) => {
@@ -279,30 +276,8 @@ export function SidebarNav({
         ))}
       </div>
 
-      {/* Footer: Usuario Autenticado + Configuración y Cerrar sesión */}
+      {/* Footer: Configuración general */}
       <div className="mt-auto border-t border-[var(--border-subtle)] pt-3 flex flex-col gap-1.5">
-        {currentUser && (
-          <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] mb-1">
-            <div
-              className="w-7 h-7 rounded-md flex items-center justify-center font-bold text-[11px] shrink-0"
-              style={{
-                backgroundColor: currentUser.avatarBg || 'var(--avatar-bg)',
-                color: currentUser.badgeColor || 'var(--avatar-text)',
-                border: `1px solid ${currentUser.badgeColor || 'var(--avatar-border)'}`,
-              }}
-            >
-              {currentUser.avatarInitials}
-            </div>
-            <div className="flex flex-col min-w-0 overflow-hidden text-left">
-              <span className="text-[12px] font-semibold text-[var(--text-primary)] truncate">
-                {currentUser.name}
-              </span>
-              <span className="text-[10px] font-medium text-[var(--text-muted)] truncate">
-                {ROLE_LABELS[currentUser.role] || currentUser.role}
-              </span>
-            </div>
-          </div>
-        )}
         {bottomItems.map(item => (
           <NavItem 
             key={item.id} 

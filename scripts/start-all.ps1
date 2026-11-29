@@ -110,6 +110,7 @@ if (-not (Test-Path $venvPython)) {
 }
 
 # Aplicar migraciones con Alembic
+$env:PYTHONPATH = $backendDir
 $alembicExe = Join-Path $venvDir "Scripts\alembic.exe"
 Write-Host "[*] Aplicando migraciones de esquema con Alembic..." -ForegroundColor Gray
 & $alembicExe upgrade head
