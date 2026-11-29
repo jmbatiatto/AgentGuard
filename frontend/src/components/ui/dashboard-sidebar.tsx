@@ -10,7 +10,6 @@ import {
   Settings, 
   ChevronRight,
   Lock,
-  Terminal,
 } from 'lucide-react';
 import type { NavView } from '../../types/domain';
 import { useAuth, type AuthUser } from '../../context/AuthContext';
@@ -182,9 +181,6 @@ export function SidebarNav({
     ...(currentUser?.canRunPlayground
       ? [{ id: 'playground', viewId: 'playground' as NavView, title: 'Playground', icon: PlayCircle }]
       : []),
-    ...(currentUser?.canManageTeam
-      ? [{ id: 'api', viewId: 'settings' as NavView, title: 'Permisos y RBAC', icon: Terminal }]
-      : []),
   ];
 
   const navGroups: NavGroupData[] = [
@@ -233,7 +229,7 @@ export function SidebarNav({
   ];
 
   const bottomItems: NavItemData[] = [
-    { id: 'settings', viewId: 'settings', title: 'Configuración general', icon: Settings, shortcut: '⌘,' },
+    { id: 'settings', viewId: 'settings', title: 'Configuración', icon: Settings, shortcut: '⌘,' },
   ];
 
   const handleItemSelect = (id: string, viewId?: NavView) => {
