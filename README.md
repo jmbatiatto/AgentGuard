@@ -8,7 +8,6 @@
 - 🚀 **[Portal Web Interactivo en Vivo (Vercel)](https://agentguard-docs-eight.vercel.app/)** — Documentación navegable, buscador `Ctrl+K`, Modo Proyector y Código QR.
 - 🖼️ **[Catálogo Visual 4K / SVG en GitHub (27 Diagramas)](./assets-presentacion/CATALOGO_DIAGRAMAS.md)** — Vistas previas HD, SVGs vectoriales y PNGs oscuros para Canva.
 - 📚 **[Índice Maestro Documental (SSOT)](./documentaci%C3%B3n%20final/INDICE_MAESTRO.md)** — Los 11 volúmenes oficiales y 5 itinerarios de evaluación.
-- 🎨 **[Presentación Oficial en Canva (12 Slides)](https://canva.link/59p7pjdurhxr1vk)** — Diapositivas panorámicas `16:9` de defensa (`design_id: DAHbl5SRXbM`).
 - 📋 **[Tablero SCRUM en Trello (ITU 2026)](https://trello.com/b/2Ay99TRz/agentguard-tablero-scrum-itu-2026)** — Sprints, backlog y seguimiento ágil del equipo.
 
 ---
@@ -26,7 +25,7 @@
 | Rol | Integrante | Responsabilidad Principal |
 | :--- | :--- | :--- |
 | **Product Owner & Backend Core** | **Agustín Belardinelli** | Definición del alcance funcional, visión del producto, motor determinista de políticas PDP (5D) y lógica de negocio. |
-| **Scrum Master & Frontend Core** | **Juan Martín Battiato** | Facilitación ágil de sprints, dashboard de auditoría, panel de agentes, integración WebSockets y bandeja HITL en vivo. |
+| **Scrum Master & Frontend Core** | **Juan Martín Batiatto** | Facilitación ágil de sprints, dashboard de auditoría, panel de agentes, integración WebSockets y bandeja HITL en vivo. |
 | **UI/UX Designer & Frontend** | **Mateo Ortega** | Diseño visual, sistema de temas claro/oscuro, componentes interactivos, asistente de onboarding y experiencia de usuario. |
 | **Backend Architecture & Gateway** | **Jonathan Araujo** | Arquitectura del API Gateway (PEP), interceptor REST, persistencia PostgreSQL 16 / Redis 7, migraciones Alembic, integración ACME Corp y testing. |
 
